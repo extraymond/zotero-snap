@@ -1,7 +1,7 @@
 name: zotero-snap
 title: Zotero
-base: core22 # the base snap is the execution environment for this snap
-version: '9.0.1'
+base: core26
+version: '10.0.8'
 summary: Zotero helps you collect, organize, cite, and share research.
 description: |
   Zotero is a free, easy-to-use tool to help you collect, organize, cite, and
@@ -9,7 +9,9 @@ description: |
 icon: snap/local/zotero-icon.png
 grade: stable
 confinement: strict
-architectures: [amd64]
+
+platforms:
+  amd64:
 
 compression: lzo
 
@@ -19,7 +21,7 @@ parts:
     source: snap/local
   zotero:
     plugin: dump
-    source: https://www.zotero.org/download/client/dl?channel=release&platform=linux-x86_64&version=$SNAPCRAFT_PROJECT_VERSION
+    source: https://www.zotero.org/download/client/dl?channel=release&platform=linux-x86_64&version=$CRAFT_PROJECT_VERSION
     source-type: tar
 
 layout:
@@ -39,7 +41,7 @@ apps:
       - cups-control
       - audio-playback
       - mount-observe
-
+      - gsettings
     environment:
       HOME: $SNAP_USER_COMMON
       XDG_CONFIG_HOME: $SNAP_USER_COMMON
@@ -51,3 +53,4 @@ slots:
     interface: dbus
     bus: session
     name: org.mozilla.zotero
+
