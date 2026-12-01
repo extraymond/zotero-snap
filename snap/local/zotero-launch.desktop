@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Zotero
-Exec= zotero -url %U
-Icon=zotero.ico
+Exec=zotero -url %U
+Icon=zotero-icon.png
 Type=Application
 Terminal=false
 Categories=Office;
